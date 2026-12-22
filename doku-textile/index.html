@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>DOKU TEXTILE — Kumaş Koleksiyonu</title>
+<style>
+  :root {
+    --cream: #f2ede3;
+    --paper: #faf7f1;
+    --ink: #22231d;
+    --anthracite: #30312c;
+    --muted: #57534a;
+    --accent: #745f43;
+    --line: rgba(34, 35, 29, 0.18);
+    --line-strong: rgba(34, 35, 29, 0.4);
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body.is-menu-open { overflow: hidden; }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  a { color: inherit; }
+
+  button { font-family: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: clamp(20px, 5vw, 64px);
+    padding-right: clamp(20px, 5vw, 64px);
+  }
+
+  :focus-visible {
+    outline: 2px solid #745f43;
+    outline-offset: 2px;
+  }
+
+  /* ---------- Demo notu ---------- */
+  .demo-note {
+    background: var(--anthracite);
+    color: #f4f0e7;
+    font-size: 0.82rem;
+    letter-spacing: 0.015em;
+    text-align: center;
+    padding: 10px 16px;
+    line-height: 1.45;
+  }
+
+  /* ---------- Üst bar ---------- */
+  .topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+  }
+
+  .brand__name {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.1;
+  }
+
+  .brand__sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav__link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 6px 0;
+    transition: color 160ms ease;
+  }
+
+  .nav__link:hover { color: var(--ink); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 26px;
+    border-radius: 2px;
+    border: 1px solid var(--anthracite);
+    background: var(--anthracite);
+    color: var(--paper);
+    line-height: 1.2;
+    transition: background-color 180ms ease;
+  }
+
+  .btn:hover { background: #454640; }
+
+  .btn--line {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .btn--line:hover {
+    background: var(--anthracite);
+    color: var(--paper);
+  }
+
+  .btn--sm { padding: 12px 20px; font-size: 0.82rem; }
+
+  /* Mobil menü */
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 11px 14px;
+    cursor: pointer;
+  }
+
+  .menu-toggle__lines {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .menu-toggle__lines span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 40;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 32px -20px rgba(0, 0, 0, 0.35);
+    padding: 10px clamp(20px, 5vw, 64px) 22px;
+  }
+
+  .mobile-menu.is-open { display: block; }
+
+  .mobile-menu a {
+    display: block;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .mobile-menu .btn {
+    display: flex;
+    width: 100%;
+    margin-top: 18px;
+    border-bottom: 1px solid var(--anthracite);
+    color: var(--paper);
+    font-size: 0.86rem;
+    padding: 16px 20px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(26px, 4vw, 64px);
+    align-items: center;
+    padding-top: clamp(24px, 3.4vw, 44px);
+    padding-bottom: clamp(36px, 4.5vw, 60px);
+  }
+
+  .hero__kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hero__kicker::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .hero__title {
+    margin: 0 0 18px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 4.8vw, 4.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .hero__title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero__lede {
+    margin: 0 0 24px;
+    max-width: 40ch;
+    font-size: clamp(1rem, 1.15vw, 1.1rem);
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero__note {
+    margin: 16px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .hero__media {
+    position: relative;
+    margin: 0;
+  }
+
+  .hero__media img {
+    width: 100%;
+    aspect-ratio: 3 / 1.95;
+    object-fit: cover;
+    background: #d8d1c3;
+  }
+
+  .hero__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- Koleksiyon ---------- */
+  .collection {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding-top: clamp(48px, 5.5vw, 80px);
+    padding-bottom: clamp(52px, 6vw, 88px);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: clamp(28px, 3.6vw, 48px);
+  }
+
+  .section-head__index {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section-head__title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+  }
+
+  .section-head__aside {
+    max-width: 36ch;
+    margin: 0 0 4px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 36px);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: inherit;
+    border-radius: 0;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .card:hover {
+    border-color: var(--line-strong);
+    background: #f6f1e8;
+  }
+
+  .card__media {
+    overflow: hidden;
+    background: #d8d1c3;
+    width: 100%;
+  }
+
+  .card__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .card__body {
+    padding: 20px 22px 22px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .card__name {
+    display: block;
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
+  }
+
+  .card__meta {
+    display: block;
+    margin: 0 0 12px;
+    max-width: 40ch;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .card__arrow {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    margin-top: 2px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  /* ---------- Detay paneli (dialog) ---------- */
+  .detail {
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    width: min(980px, calc(100vw - 32px));
+    max-width: 980px;
+    max-height: min(88dvh, 820px);
+    overflow: auto;
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.55);
+  }
+
+  .detail::backdrop {
+    background: rgba(24, 24, 20, 0.65);
+  }
+
+  .detail__layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .detail__media {
+    background: #d8d1c3;
+    min-height: 100%;
+  }
+
+  .detail__media img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    max-height: 640px;
+    object-fit: cover;
+  }
+
+  .detail__content {
+    position: relative;
+    padding: 36px 34px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detail__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .detail__close:hover { background: var(--anthracite); color: var(--paper); }
+
+  .detail__index {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .detail__title {
+    margin: 0 0 14px;
+    padding-right: 44px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .detail__desc {
+    margin: 0 0 22px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .detail__label {
+    margin: 0 0 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .detail__list {
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .detail__list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .detail__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 7px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .detail__actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .detail__note {
+    margin: 14px 0 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ---------- Numune formu ---------- */
+  .sample {
+    padding-top: clamp(48px, 5.5vw, 80px);
+    padding-bottom: clamp(56px, 6vw, 92px);
+  }
+
+  .sample__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 4.5vw, 72px);
+    align-items: start;
+  }
+
+  .sample__title {
+    margin: 0 0 16px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+  }
+
+  .sample__desc {
+    margin: 0 0 18px;
+    max-width: 40ch;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .sample__note {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .form {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(20px, 3vw, 34px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 18px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 7px; }
+
+  .field--full { grid-column: 1 / -1; }
+
+  .field label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    padding: 13px 14px;
+    line-height: 1.4;
+  }
+
+  .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+                      linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 2px solid #745f43;
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  .field textarea { resize: vertical; min-height: 112px; }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: #7b766c; }
+
+  .form__submit {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .form__status {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line-strong);
+    background: #e7efe3;
+    color: #23351f;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    display: none;
+  }
+
+  .form__status.is-visible { display: block; }
+
+  .form__status.is-error {
+    background: #f5e6e1;
+    color: #5a2318;
+    border-color: #a85c4a;
+  }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    padding-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .hero__lede { max-width: 52ch; }
+    .hero__media img { aspect-ratio: 3 / 1.9; }
+
+    .sample__grid { grid-template-columns: 1fr; gap: 26px; }
+  }
+
+  @media (max-width: 760px) {
+    .nav { display: none; }
+    .menu-toggle { display: inline-flex; }
+
+    .demo-note { font-size: 0.78rem; padding: 8px 14px; }
+
+    .topbar {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .brand__name { font-size: 1.18rem; }
+    .brand__sub { font-size: 0.68rem; }
+
+    .hero {
+      padding-top: 20px;
+      padding-bottom: 34px;
+      gap: 22px;
+    }
+
+    .hero__kicker { margin-bottom: 12px; font-size: 0.76rem; }
+    .hero__title { font-size: clamp(2.1rem, 9.6vw, 2.9rem); margin-bottom: 14px; }
+    .hero__lede { margin-bottom: 20px; font-size: 1rem; }
+    .hero__note { font-size: 0.88rem; }
+    .hero__media img { aspect-ratio: 4 / 3; }
+    .hero__caption { font-size: 0.72rem; }
+
+    .btn { padding: 15px 22px; }
+
+    .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cards { grid-template-columns: 1fr; gap: 18px; }
+    .card__body { padding: 16px 16px 18px; }
+    .card__meta { font-size: 0.94rem; }
+    .card__media img { aspect-ratio: 4 / 3; }
+
+    .detail {
+      width: 100%;
+      max-width: 100%;
+      height: 92dvh;
+      max-height: 92dvh;
+      margin: auto 0 0;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .detail__layout { grid-template-columns: 1fr; }
+    .detail__media img { min-height: 0; aspect-ratio: 4 / 3; max-height: 300px; }
+    .detail__content { padding: 22px 20px 24px; }
+    .detail__close { top: 10px; right: 10px; }
+
+    .form { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+    .form__submit .btn { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .nav__link, .btn, .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="demo-note">
+    Temsili portföy demosu — “DOKU TEXTILE” geçici bir marka adıdır. Görseller temsili görsel alanlardır; form demo amaçlıdır.
+  </div>
+
+  <header class="wrap topbar">
+    <a class="brand" href="#">
+      <span class="brand__name">DOKU TEXTILE</span>
+      <span class="brand__sub">Kumaş Koleksiyonu</span>
+    </a>
+
+    <nav class="nav" aria-label="Ana menü">
+      <a class="nav__link" href="#koleksiyon">Koleksiyon</a>
+      <a class="nav__link" href="#numune">Numune Talebi</a>
+      <a class="btn btn--sm" href="#numune">İletişim</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      Menü
+    </button>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobil menü">
+      <a href="#koleksiyon">Koleksiyon</a>
+      <a href="#numune">Numune Talebi</a>
+      <a href="#numune">İletişim</a>
+      <a class="btn" href="#numune">Numune Talep Et</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="hero__kicker">Kumaş Üretimi</p>
+        <h1 class="hero__title" id="hero-title">Dokunun<br /><em>doğal</em><br />duruşu.</h1>
+        <p class="hero__lede">
+          Pantolonluk, gömleklik, ceketlik ve dış giyim için geliştirilen kumaş grupları.
+          Krem, antrasit ve doğal bej tonlarında sade bir koleksiyon.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#numune">Numune Talep Et</a>
+          <a class="btn btn--line" href="#koleksiyon">Koleksiyonu Gör</a>
+        </div>
+        <p class="hero__note">Numune ve toptan talepleri için bizimle iletişime geçin.</p>
+      </div>
+
+      <figure class="hero__media">
+        <img src="assets/hero.webp" width="1536" height="1024"
+             alt="Krem, bej ve antrasit tonlarında katlanmış kumaş topları ve kumaş numuneleri"
+             fetchpriority="high" decoding="async" />
+        <figcaption class="hero__caption">
+          <span>Koleksiyon Önizleme</span>
+          <span>Krem · Bej · Antrasit</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- KOLEKSİYON -->
+    <section class="wrap collection" id="koleksiyon" aria-labelledby="collection-title">
+      <div class="section-head">
+        <div>
+          <span class="section-head__index">01 — Koleksiyon</span>
+          <h2 class="section-head__title" id="collection-title">Kumaş grupları</h2>
+        </div>
+        <p class="section-head__aside">
+          Kullanım alanına göre ayrılmış dört temel grup. Detaylar için kartlara dokunun.
+        </p>
+      </div>
+
+      <div class="cards">
+        <button class="card" type="button" data-product="takim">
+          <span class="card__media">
+            <img src="assets/takim-elbiselik.webp" width="1160" height="1480"
+                 alt="Antrasit ve lacivert tonlarında katlanmış takım elbiselik kumaşlar"
+                 loading="lazy" decoding="async" />
+          </span>
+          <span class="card__body">
+            <span>
+              <span class="card__name">Pantolonluk &amp; Takım Elbiselik</span>
+              <span class="card__meta">Düzgün dökümlü, mat yüzeyli dokumalar. Takım ve pantolon için.</span>
+              <span class="card__more">Detayları Gör</span>
+            </span>
+            <span class="card__arrow" aria-hidden="true">→</span>
+          </span>
+        </button>
+
+        <button class="card" type="button" data-product="gomlek">
+          <span class="card__media">
+            <img src="assets/gomleklik.webp" width="1160" height="1480"
+                 alt="Açık krem ve bej tonlarında hafif gömleklik kumaşlar"
+                 loading="lazy" decoding="async" />
+          </span>
+          <span class="card__body">
+            <span>
+              <span class="card__name">Gömleklik</span>
+              <span class="card__meta">Hafif, pürüzsüz ve nefes alan dokumalar. Gömlek dikimi için.</span>
+              <span class="card__more">Detayları Gör</span>
+            </span>
+            <span class="card__arrow" aria-hidden="true">→</span>
+          </span>
+        </button>
+
+        <button class="card" type="button" data-product="ceket">
+          <span class="card__media">
+            <img src="assets/ceketlik.webp" width="1160" height="1480"
+                 alt="Antrasit tonlarında dokulu ceketlik kumaş"
+                 loading="lazy" decoding="async" />
+          </span>
+          <span class="card__body">
+            <span>
+              <span class="card__name">Ceketlik</span>
+              <span class="card__meta">Yapılı duran, hafif dokulu kumaşlar. Ceket ve blazer için.</span>
+              <span class="card__more">Detayları Gör</span>
+            </span>
+            <span class="card__arrow" aria-hidden="true">→</span>
+          </span>
+        </button>
+
+        <button class="card" type="button" data-product="disgiyim">
+          <span class="card__media">
+            <img src="assets/dis-giyim.webp" width="1160" height="1480"
+                 alt="Lacivert ve haki yeşili dökümlü dış giyim kumaşları"
+                 loading="lazy" decoding="async" />
+          </span>
+          <span class="card__body">
+            <span>
+              <span class="card__name">Dış Giyim</span>
+              <span class="card__meta">Sık dokulu, dayanıklı kumaşlar. Mont ve trençkot için.</span>
+              <span class="card__more">Detayları Gör</span>
+            </span>
+            <span class="card__arrow" aria-hidden="true">→</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- NUMUNE FORMU -->
+    <section class="wrap sample" id="numune" aria-labelledby="sample-title">
+      <div class="sample__grid">
+        <div>
+          <span class="section-head__index">02 — Numune Talebi</span>
+          <h2 class="sample__title" id="sample-title">Numune talep formu</h2>
+          <p class="sample__desc">
+            Kumaş grubunuzu ve ihtiyacınızı belirtin. Bu form yalnızca tasarım demosu
+            amaçlıdır; bilgileriniz hiçbir yere gönderilmez.
+          </p>
+          <p class="sample__note">
+            Demo formu: Gönder’e bastığınızda hiçbir veri iletilmez veya kaydedilmez.
+          </p>
+        </div>
+
+        <form class="form" id="sampleForm" novalidate autocomplete="off">
+          <div class="field">
+            <label for="company">Firma adı</label>
+            <input id="company" name="company" type="text" placeholder="Örn. Örnek Tekstil A.Ş." required />
+          </div>
+
+          <div class="field">
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="email" placeholder="ornek@firma.com" required />
+          </div>
+
+          <div class="field">
+            <label for="fabric">Kumaş grubu</label>
+            <select id="fabric" name="fabric" required>
+              <option value="">Seçiniz</option>
+              <option value="Pantolonluk & Takım Elbiselik">Pantolonluk &amp; Takım Elbiselik</option>
+              <option value="Gömleklik">Gömleklik</option>
+              <option value="Ceketlik">Ceketlik</option>
+              <option value="Dış Giyim">Dış Giyim</option>
+              <option value="Henüz karar vermedim">Henüz karar vermedim</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quantity">Talep edilen miktar</label>
+            <input id="quantity" name="quantity" type="text" placeholder="Örn. 5 numune veya 200 metre" required />
+          </div>
+
+          <div class="field field--full">
+            <label for="message">Açıklama</label>
+            <textarea id="message" name="message" placeholder="Kumaş kullanımı, renk tercihleri veya sorularınız..."></textarea>
+          </div>
+
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+
+          <div class="form__submit">
+            <button class="btn" type="submit">Talebi Gönder (Demo)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>DOKU TEXTILE — temsili portföy demosu</span>
+    <span>Geçici marka adı · Bu sayfa bir tasarım konseptidir</span>
+  </footer>
+
+  <!-- DETAY PANELİ -->
+  <dialog class="detail" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="detail__layout">
+      <div class="detail__media">
+        <img id="detailImage" src="assets/hero.webp" alt="" />
+      </div>
+      <div class="detail__content">
+        <button class="detail__close" id="detailClose" type="button" aria-label="Paneli kapat">✕</button>
+        <p class="detail__index" id="detailIndex">Kumaş Grubu</p>
+        <h2 class="detail__title" id="detailTitle">Kumaş</h2>
+        <p class="detail__desc" id="detailDesc"></p>
+
+        <p class="detail__label">Kullanım alanları</p>
+        <ul class="detail__list" id="detailUses"></ul>
+
+        <div class="detail__actions">
+          <button class="btn" id="detailSample" type="button">Numune Talep Et</button>
+          <button class="btn btn--line" id="detailCloseAlt" type="button">Kapat</button>
+        </div>
+        <p class="detail__note">Görsel temsilidir. Renk ve dokuyu yerinde değerlendirmek için numune talep edin.</p>
+      </div>
+    </div>
+  </dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Ürün verileri (yalnızca kullanım alanları; teknik iddia yok) ---------- */
+  var products = {
+    takim: {
+      index: '01 — Kumaş Grubu',
+      title: 'Pantolonluk & Takım Elbiselik',
+      fabric: 'Pantolonluk & Takım Elbiselik',
+      image: 'assets/takim-elbiselik.webp',
+      alt: 'Antrasit ve lacivert tonlarında katlanmış takım elbiselik kumaşlar',
+      desc: 'Düzgün dökümlü, mat yüzeyli dokumalar. Krem, antrasit ve doğal bej tonlarında sunulur.',
+      uses: [
+        'Takım elbise (ceket ve pantolon)',
+        'Ayrı pantolon',
+        'Blazer ve yelek',
+        'Resmi ve ofis giyimi',
+        'Özel gün ve davet kıyafetleri'
+      ]
+    },
+    gomlek: {
+      index: '02 — Kumaş Grubu',
+      title: 'Gömleklik',
+      fabric: 'Gömleklik',
+      image: 'assets/gomleklik.webp',
+      alt: 'Açık krem ve bej tonlarında hafif gömleklik kumaşlar',
+      desc: 'Hafif, pürüzsüz ve nefes alan dokumalar. Krem ve bej tonlarında sade bir görünüm.',
+      uses: [
+        'Erkek ve kadın gömleği',
+        'Günlük ve ofis gömlekleri',
+        'Yazlık gömlek ve tunik',
+        'Hafif elbise ve bluzlar'
+      ]
+    },
+    ceket: {
+      index: '03 — Kumaş Grubu',
+      title: 'Ceketlik',
+      fabric: 'Ceketlik',
+      image: 'assets/ceketlik.webp',
+      alt: 'Antrasit tonlarında dokulu ceketlik kumaş',
+      desc: 'Yapılı duran, hafif dokulu kumaşlar. Antrasit ağırlıklı, koyu ve sakin bir palet.',
+      uses: [
+        'Ceket ve blazer',
+        'Kruvaze ceket',
+        'Yelek ve resmi takım üstleri',
+        'Mevsimlik dış ceketler'
+      ]
+    },
+    disgiyim: {
+      index: '04 — Kumaş Grubu',
+      title: 'Dış Giyim',
+      fabric: 'Dış Giyim',
+      image: 'assets/dis-giyim.webp',
+      alt: 'Lacivert ve haki yeşili dökümlü dış giyim kumaşları',
+      desc: 'Sık dokulu, dayanıklı kumaşlar. Lacivert, haki ve koyu tonlarda sunulur.',
+      uses: [
+        'Trençkot ve kaban',
+        'Mont ve şişme dış giyim',
+        'Yağmurluk ve rüzgarlık',
+        'Açık hava ve seyahat giyimi'
+      ]
+    }
+  };
+
+  /* ---------- Mobil menü ---------- */
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  function setMenu(open) {
+    mobileMenu.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('is-menu-open', open);
+  }
+
+  menuToggle.addEventListener('click', function () {
+    setMenu(!mobileMenu.classList.contains('is-open'));
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setMenu(false); });
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 760) setMenu(false);
+  });
+
+  /* ---------- Detay paneli ---------- */
+  var dialog = document.getElementById('detailDialog');
+  var detailImage = document.getElementById('detailImage');
+  var detailIndex = document.getElementById('detailIndex');
+  var detailTitle = document.getElementById('detailTitle');
+  var detailDesc = document.getElementById('detailDesc');
+  var detailUses = document.getElementById('detailUses');
+  var detailSample = document.getElementById('detailSample');
+  var detailClose = document.getElementById('detailClose');
+  var detailCloseAlt = document.getElementById('detailCloseAlt');
+  var currentProduct = null;
+
+  function openDetail(key) {
+    var p = products[key];
+    if (!p) return;
+    currentProduct = key;
+    detailImage.src = p.image;
+    detailImage.alt = p.alt;
+    detailIndex.textContent = p.index;
+    detailTitle.textContent = p.title;
+    detailDesc.textContent = p.desc;
+    detailUses.innerHTML = '';
+    p.uses.forEach(function (use) {
+      var li = document.createElement('li');
+      li.textContent = use;
+      detailUses.appendChild(li);
+    });
+    setMenu(false);
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+  }
+
+  function closeDetail() {
+    if (typeof dialog.close === 'function' && dialog.open) {
+      dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+
+  document.querySelectorAll('.card[data-product]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      openDetail(card.getAttribute('data-product'));
+    });
+  });
+
+  detailClose.addEventListener('click', closeDetail);
+  detailCloseAlt.addEventListener('click', closeDetail);
+
+  // Arka plana tıklayınca kapat
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) closeDetail();
+  });
+
+  /* ---------- Form ---------- */
+  var form = document.getElementById('sampleForm');
+  var fabricSelect = document.getElementById('fabric');
+  var statusEl = document.getElementById('formStatus');
+
+  detailSample.addEventListener('click', function () {
+    var p = products[currentProduct];
+    if (p) {
+      fabricSelect.value = p.fabric;
+    }
+    closeDetail();
+    document.getElementById('numune').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    statusEl.classList.remove('is-visible', 'is-error');
+    statusEl.textContent = '';
+  });
+
+  function showStatus(message, isError) {
+    statusEl.textContent = message;
+    statusEl.classList.toggle('is-error', !!isError);
+    statusEl.classList.add('is-visible');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); // Demo: hiçbir veri gönderilmez veya saklanmaz
+
+    if (!form.checkValidity()) {
+      showStatus('Lütfen zorunlu alanları doldurun ve geçerli bir e-posta adresi girin.', true);
+      var firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var company = form.company.value.trim();
+    var fabric = fabricSelect.value;
+
+    showStatus(
+      'Demo talebi alındı: ' + company + ' için “' + fabric + '” grubu seçildi. ' +
+      'Bu bir demo formudur; bilgileriniz hiçbir yere gönderilmedi veya kaydedilmedi.',
+      false
+    );
+
+    // Demo: sadece form alanlarını temizle, veri saklama yok
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

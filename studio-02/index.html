@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#22231f" />
+<title>STUDIO 02 — Mimarlık</title>
+<style>
+  :root {
+    --cream: #f3eee5;
+    --paper: #faf7f1;
+    --beige: #d8c9b4;
+    --beige-soft: #e8dfd1;
+    --ink: #22231f;
+    --anthracite: #2b2c27;
+    --muted: #5c584f;
+    --accent: #7c6749;
+    --line: rgba(34, 35, 31, 0.16);
+    --line-strong: rgba(34, 35, 31, 0.42);
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --pad: clamp(20px, 5vw, 64px);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  a { color: inherit; }
+
+  button, input, select, textarea { font-family: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    border-radius: 2px;
+    border: 1px solid var(--anthracite);
+    background: var(--anthracite);
+    color: var(--paper);
+    line-height: 1.2;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .btn:hover { background: #42433d; }
+
+  .btn--light {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn--light:hover { background: var(--beige-soft); border-color: var(--beige-soft); }
+
+  .btn--line {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .btn--line:hover { background: var(--anthracite); color: var(--paper); border-color: var(--anthracite); }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .section-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---------- HERO (tam ekran) ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--paper);
+    background: var(--anthracite);
+    overflow: hidden;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(20, 20, 17, 0.68) 0%, rgba(20, 20, 17, 0.16) 34%, rgba(20, 20, 17, 0.24) 56%, rgba(20, 20, 17, 0.84) 100%);
+  }
+
+  .hero__top,
+  .hero__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero__top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: max(22px, env(safe-area-inset-top));
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-decoration: none;
+    color: var(--paper);
+  }
+
+  .brand__name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.1;
+  }
+
+  .brand__sub {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(250, 247, 241, 0.82);
+  }
+
+  .hero__nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .hero__nav a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250, 247, 241, 0.92);
+    transition: color 160ms ease;
+  }
+
+  .hero__nav a:hover { color: #fff; }
+
+  .hero__nav .btn {
+    padding: 12px 20px;
+    font-size: 0.78rem;
+    color: var(--ink);
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(28, 28, 24, 0.5);
+    border: 1px solid rgba(250, 247, 241, 0.5);
+    border-radius: 2px;
+    color: var(--paper);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 11px 14px;
+    cursor: pointer;
+  }
+
+  .menu-toggle__lines {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .menu-toggle__lines span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 5;
+    background: rgba(30, 31, 27, 0.96);
+    border-top: 1px solid rgba(250, 247, 241, 0.18);
+    border-bottom: 1px solid rgba(250, 247, 241, 0.18);
+    padding: 8px var(--pad) 18px;
+  }
+
+  .mobile-menu.is-open { display: block; }
+
+  .mobile-menu a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(250, 247, 241, 0.16);
+    text-decoration: none;
+    color: var(--paper);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu a:last-child {
+    border-bottom: 0;
+    color: var(--beige);
+  }
+
+  .hero__content {
+    padding-bottom: clamp(36px, 6vw, 72px);
+    max-width: 820px;
+  }
+
+  .hero__kicker {
+    margin: 0 0 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(250, 247, 241, 0.9);
+  }
+
+  .hero__title {
+    margin: 0 0 20px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.9rem, 7vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+  }
+
+  .hero__title em { font-style: italic; color: var(--beige); }
+
+  .hero__lede {
+    margin: 0 0 28px;
+    max-width: 48ch;
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.62;
+    color: rgba(250, 247, 241, 0.88);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    margin-top: 34px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(250, 247, 241, 0.3);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(250, 247, 241, 0.82);
+  }
+
+  /* ---------- Ortak bölüm başlıkları ---------- */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: clamp(28px, 4vw, 52px);
+  }
+
+  .section-head__aside {
+    max-width: 38ch;
+    margin: 0 0 4px;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--muted);
+  }
+
+  .index {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ---------- Galeri ---------- */
+  .gallery {
+    padding-top: clamp(56px, 7vw, 100px);
+    padding-bottom: clamp(56px, 7vw, 100px);
+  }
+
+  .viewer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: clamp(20px, 3vw, 44px);
+    align-items: stretch;
+  }
+
+  .viewer__stage {
+    position: relative;
+    background: var(--beige);
+    overflow: hidden;
+    min-height: 320px;
+  }
+
+  .viewer__img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .viewer__tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 8px 14px;
+    background: rgba(22, 22, 19, 0.84);
+    color: var(--paper);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .viewer__panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(22px, 2.6vw, 34px);
+  }
+
+  .viewer__num {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .viewer__title {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .viewer__desc {
+    margin: 0 0 22px;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .viewer__facts {
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .viewer__facts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+
+  .viewer__facts span:first-child { color: var(--muted); }
+  .viewer__facts span:last-child { font-weight: 600; text-align: right; }
+
+  .viewer__nav {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .viewer__nav button {
+    flex: 1;
+    padding: 12px 10px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .viewer__nav button:hover { background: var(--anthracite); color: var(--paper); }
+
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.6vw, 20px);
+    margin-top: clamp(14px, 2vw, 24px);
+  }
+
+  .thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    opacity: 0.62;
+    transition: opacity 180ms ease;
+  }
+
+  .thumb:hover { opacity: 0.9; }
+  .thumb[aria-selected="true"] { opacity: 1; }
+
+  .thumb__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background: var(--beige);
+  }
+
+  .thumb[aria-selected="true"] .thumb__media { border-color: var(--accent); }
+
+  .thumb__media img { width: 100%; height: 100%; object-fit: cover; }
+
+  .thumb__name {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .thumb__type {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .gallery__note {
+    margin: 22px 0 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* ---------- Hizmetler ---------- */
+  .services {
+    background: var(--anthracite);
+    color: var(--paper);
+    padding-top: clamp(56px, 7vw, 100px);
+    padding-bottom: clamp(56px, 7vw, 100px);
+  }
+
+  .services .section-title { color: var(--paper); }
+  .services .index { color: var(--beige); }
+  .services .section-head__aside { color: rgba(250, 247, 241, 0.82); }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 32px);
+  }
+
+  .service {
+    border-top: 1px solid rgba(250, 247, 241, 0.28);
+    padding-top: 22px;
+  }
+
+  .service__no {
+    display: block;
+    margin-bottom: 26px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--beige);
+  }
+
+  .service__name {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.45rem, 2vw, 1.85rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .service__desc {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: rgba(250, 247, 241, 0.82);
+  }
+
+  /* ---------- Form ---------- */
+  .request {
+    padding-top: clamp(56px, 7vw, 100px);
+    padding-bottom: clamp(60px, 7vw, 104px);
+  }
+
+  .request__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(28px, 4.5vw, 72px);
+    align-items: start;
+  }
+
+  .request__desc {
+    margin: 0 0 18px;
+    max-width: 40ch;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .request__note {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .form {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(20px, 3vw, 34px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field--full { grid-column: 1 / -1; }
+
+  .field label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    padding: 13px 14px;
+    line-height: 1.4;
+  }
+
+  .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+      linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+  }
+
+  .field textarea { resize: vertical; min-height: 118px; }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: #7b766c; }
+
+  .form__status {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line-strong);
+    background: #e7efe3;
+    color: #23351f;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    display: none;
+  }
+
+  .form__status.is-visible { display: block; }
+
+  .form__status.is-error {
+    background: #f5e6e1;
+    color: #5a2318;
+    border-color: #a85c4a;
+  }
+
+  .form__submit { grid-column: 1 / -1; }
+
+  .form__submit .btn { width: 100%; }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    padding-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .viewer { grid-template-columns: 1fr; }
+    .viewer__img { aspect-ratio: 16 / 10; }
+    .request__grid { grid-template-columns: 1fr; gap: 26px; }
+    .service-grid { grid-template-columns: 1fr; gap: 0; }
+    .service { padding: 22px 0 26px; }
+    .service__no { margin-bottom: 12px; }
+  }
+
+  @media (max-width: 720px) {
+    .hero__nav { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .brand__name { font-size: 1.15rem; }
+    .brand__sub { font-size: 0.64rem; }
+    .hero__title { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+    .hero__lede { font-size: 0.98rem; }
+    .hero__meta { margin-top: 24px; font-size: 0.74rem; }
+    .hero__actions .btn { flex: 1 1 auto; }
+
+    .section-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .viewer__img { aspect-ratio: 4 / 3; }
+    .viewer__panel { padding: 20px 18px; }
+    .thumb__name { font-size: 0.8rem; }
+    .thumb__type { font-size: 0.74rem; }
+
+    .form { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .thumb, .hero__nav a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="ust">
+    <img class="hero__bg" src="assets/hero.webp" width="1400" height="1050"
+         alt="Sıcak ahşap, taş ve koyu antrasit tonlarında çağdaş bir iç mekân" fetchpriority="high" />
+
+    <div class="wrap hero__top">
+      <a class="brand" href="#ust" aria-label="STUDIO 02 ana sayfa">
+        <span class="brand__name">STUDIO 02</span>
+        <span class="brand__sub">Mimarlık</span>
+      </a>
+      <nav class="hero__nav" aria-label="Ana menü">
+        <a href="#galeri">Projeler</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a class="btn btn--light" href="#talep">Proje Talebi</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        Menü
+      </button>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Mobil menü">
+        <a href="#galeri">Projeler</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#talep">Proje Talebi</a>
+      </nav>
+    </div>
+
+    <div class="wrap hero__content">
+      <p class="hero__kicker">Mimarlık ve İç Mekân Tasarımı</p>
+      <h1 class="hero__title">Sakin çizgiler,<br /><em>kalıcı</em> mekânlar.</h1>
+      <p class="hero__lede">
+        Konut, iç mekân ve ticari alanlar için doğal malzemelerle, ölçülü ve
+        zamansız bir tasarım anlayışı.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="#talep">Proje Talep Et</a>
+        <a class="btn btn--line" href="#galeri" style="color: var(--paper); border-color: rgba(250,247,241,0.55);">Projeleri Gör</a>
+      </div>
+      <div class="hero__meta">
+        <span>Konut · İç Mekân · Ticari Alan</span>
+        <span>Temsili portföy demosu</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= GALERİ ================= -->
+    <section class="wrap gallery" id="galeri" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <div>
+          <span class="index">01 — Projeler</span>
+          <h2 class="section-title" id="gallery-title">Seçili çalışmalar</h2>
+        </div>
+        <p class="section-head__aside">
+          Üç temsili proje. Görseller ve proje bilgileri örnek amaçlıdır;
+          gerçek bir müşteri veya uygulama bilgisi içermez.
+        </p>
+      </div>
+
+      <div class="viewer" role="tablist" aria-label="Proje galerisi">
+        <div class="viewer__stage">
+          <img class="viewer__img" id="viewerImg" src="assets/konut.webp" width="1400" height="1050"
+               alt="Avlu Evi — doğal ışıklı yaşam alanı" role="tabpanel" aria-labelledby="tab-0" />
+          <span class="viewer__tag" id="viewerTag">Temsili Proje</span>
+        </div>
+
+        <div class="viewer__panel">
+          <p class="viewer__num" id="viewerNum">01 — Konut</p>
+          <h3 class="viewer__title" id="viewerTitle">Avlu Evi</h3>
+          <p class="viewer__desc" id="viewerDesc"></p>
+          <ul class="viewer__facts">
+            <li><span>Kategori</span><span id="viewerCat">Konut</span></li>
+            <li><span>Yaklaşım</span><span id="viewerApproach">Doğal malzeme, sade kütle</span></li>
+            <li><span>Durum</span><span>Temsili proje</span></li>
+          </ul>
+          <div class="viewer__nav">
+            <button type="button" id="prevBtn" aria-label="Önceki proje">← Önceki</button>
+            <button type="button" id="nextBtn" aria-label="Sonraki proje">Sonraki →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="thumbs" role="tablist" aria-label="Proje seçimi">
+        <button class="thumb" type="button" role="tab" id="tab-0" aria-selected="true" aria-controls="viewerImg" data-index="0">
+          <span class="thumb__media"><img src="assets/konut.webp" alt="Avlu Evi — doğal ışıklı yaşam alanı" loading="lazy" /></span>
+          <span><span class="thumb__name">Avlu Evi</span><span class="thumb__type">Konut</span></span>
+        </button>
+        <button class="thumb" type="button" role="tab" id="tab-1" aria-selected="false" aria-controls="viewerImg" data-index="1">
+          <span class="thumb__media"><img src="assets/ic-mekan.webp" alt="Işık Evi — avluya açılan taş ve ahşap cepheli konut" loading="lazy" /></span>
+          <span><span class="thumb__name">Işık Evi</span><span class="thumb__type">İç Mekân</span></span>
+        </button>
+        <button class="thumb" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="viewerImg" data-index="2">
+          <span class="thumb__media"><img src="assets/ticari-alan.webp" alt="Sükûnet Ofis — resepsiyon ve bekleme alanı" loading="lazy" /></span>
+          <span><span class="thumb__name">Sükûnet Ofis</span><span class="thumb__type">Ticari Alan</span></span>
+        </button>
+      </div>
+
+      <p class="gallery__note">
+        Tüm projeler ve görseller temsilidir. Gerçek müşteri referansı, ölçü veya konum bilgisi içermez.
+      </p>
+    </section>
+
+    <!-- ================= HİZMETLER ================= -->
+    <section class="services" id="hizmetler" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="index">02 — Hizmetler</span>
+            <h2 class="section-title" id="services-title">Ne yapıyoruz</h2>
+          </div>
+          <p class="section-head__aside">
+            Fikirden uygulamaya, sade çizgilerle ve doğal malzemelerle bütüncül bir yaklaşım.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service">
+            <span class="service__no">01</span>
+            <h3 class="service__name">Mimari Tasarım</h3>
+            <p class="service__desc">
+              Arsa ve ihtiyaç analizinden kütle ve cephe çalışmasına kadar konut ve
+              ticari yapılar için tasarım geliştirme.
+            </p>
+          </article>
+          <article class="service">
+            <span class="service__no">02</span>
+            <h3 class="service__name">İç Mekân Tasarımı</h3>
+            <p class="service__desc">
+              Mekân kurgusu, malzeme seçimi, sabit mobilya ve aydınlatma kararlarıyla
+              bütüncül iç mekân çözümleri.
+            </p>
+          </article>
+          <article class="service">
+            <span class="service__no">03</span>
+            <h3 class="service__name">Uygulama Takibi</h3>
+            <p class="service__desc">
+              Tasarım kararlarının şantiyede doğru uygulanması için detay çizimleri
+              ve düzenli saha kontrolleri.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJE TALEP FORMU ================= -->
+    <section class="wrap request" id="talep" aria-labelledby="request-title">
+      <div class="request__grid">
+        <div>
+          <span class="index">03 — İletişim</span>
+          <h2 class="section-title" id="request-title">Projenizi anlatın</h2>
+          <p class="request__desc">
+            Mekân türünüzü ve kısa bir açıklamayı paylaşın. Bu form yalnızca tasarım
+            demosu amaçlıdır; bilgileriniz hiçbir yere gönderilmez.
+          </p>
+          <p class="request__note">
+            Demo formu: Gönder’e bastığınızda hiçbir veri iletilmez veya kaydedilmez.
+          </p>
+        </div>
+
+        <form class="form" id="requestForm" novalidate autocomplete="off">
+          <div class="field">
+            <label for="name">Ad Soyad</label>
+            <input id="name" name="name" type="text" placeholder="Örn. Ayşe Yılmaz" required />
+          </div>
+          <div class="field">
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="email" placeholder="ornek@mail.com" required />
+          </div>
+          <div class="field">
+            <label for="type">Proje türü</label>
+            <select id="type" name="type" required>
+              <option value="">Seçiniz</option>
+              <option value="Konut">Konut</option>
+              <option value="İç Mekân">İç Mekân</option>
+              <option value="Ticari Alan">Ticari Alan</option>
+              <option value="Henüz karar vermedim">Henüz karar vermedim</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="location">Konum (opsiyonel)</label>
+            <input id="location" name="location" type="text" placeholder="Örn. İzmir" />
+          </div>
+          <div class="field field--full">
+            <label for="message">Proje açıklaması</label>
+            <textarea id="message" name="message" placeholder="İhtiyaçlarınız, alan büyüklüğü veya aklınızdaki fikirler..." required></textarea>
+          </div>
+
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+
+          <div class="form__submit">
+            <button class="btn" type="submit">Talebi Gönder (Demo)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>STUDIO 02 — temsili portföy demosu</span>
+    <span>Geçici marka adı · Tüm projeler temsilidir</span>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Mobil menü ---------- */
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  function setMenu(open) {
+    mobileMenu.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  menuToggle.addEventListener('click', function () {
+    setMenu(!mobileMenu.classList.contains('is-open'));
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setMenu(false); });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 720) setMenu(false);
+  });
+
+  /* ---------- Projeler (temsili) ---------- */
+  var projects = [
+    {
+      num: '01 — Konut',
+      title: 'Avlu Evi',
+      category: 'Konut',
+      approach: 'Doğal malzeme, sade kütle',
+      image: 'assets/konut.webp',
+      alt: 'Avlu Evi — doğal ışıklı yaşam alanı',
+      desc: 'İç avlu etrafında kurgulanmış, taş ve ahşabın sıcak tonlarını bir araya getiren tek katlı bir konut çalışması.'
+    },
+    {
+      num: '02 — İç Mekân',
+      title: 'Işık Evi',
+      category: 'İç Mekân',
+      approach: 'Geniş cam yüzey, doğal ışık',
+      image: 'assets/ic-mekan.webp',
+      alt: 'Işık Evi — avluya açılan taş ve ahşap cepheli konut',
+      desc: 'Bahçeye bakan geniş cam yüzeyler ve sıcak ahşap detaylarla sakin, ışık odaklı bir yaşam alanı.'
+    },
+    {
+      num: '03 — Ticari Alan',
+      title: 'Sükûnet Ofis',
+      category: 'Ticari Alan',
+      approach: 'Koyu ahşap, yumuşak aydınlatma',
+      image: 'assets/ticari-alan.webp',
+      alt: 'Koyu ahşap resepsiyon ve bej oturma grubuna sahip ofis girişi',
+      desc: 'Koyu ahşap resepsiyon, bej döşemeler ve dolaylı aydınlatmayla sakin bir karşılama ve çalışma ortamı.'
+    }
+  ];
+
+  var current = 0;
+  var img = document.getElementById('viewerImg');
+  var num = document.getElementById('viewerNum');
+  var title = document.getElementById('viewerTitle');
+  var desc = document.getElementById('viewerDesc');
+  var cat = document.getElementById('viewerCat');
+  var approach = document.getElementById('viewerApproach');
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+
+  function render(index) {
+    current = (index + projects.length) % projects.length;
+    var p = projects[current];
+
+    img.src = p.image;
+    img.alt = p.alt;
+    img.setAttribute('aria-labelledby', 'tab-' + current);
+    num.textContent = p.num;
+    title.textContent = p.title;
+    desc.textContent = p.desc;
+    cat.textContent = p.category;
+    approach.textContent = p.approach;
+
+    thumbs.forEach(function (t, i) {
+      var selected = i === current;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.tabIndex = selected ? 0 : -1;
+    });
+  }
+
+  thumbs.forEach(function (t, i) {
+    t.addEventListener('click', function () { render(i); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        var n = (i + 1) % thumbs.length;
+        render(n);
+        thumbs[n].focus();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = (i - 1 + thumbs.length) % thumbs.length;
+        render(prev);
+        thumbs[prev].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        render(0);
+        thumbs[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        render(thumbs.length - 1);
+        thumbs[thumbs.length - 1].focus();
+      }
+    });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function () { render(current - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { render(current + 1); });
+
+  render(0);
+
+  /* ---------- Demo formu (veri göndermez / saklamaz) ---------- */
+  var form = document.getElementById('requestForm');
+  var statusEl = document.getElementById('formStatus');
+
+  function showStatus(message, isError) {
+    statusEl.textContent = message;
+    statusEl.classList.toggle('is-error', !!isError);
+    statusEl.classList.add('is-visible');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    if (!form.checkValidity()) {
+      showStatus('Lütfen zorunlu alanları doldurun ve geçerli bir e-posta adresi girin.', true);
+      var firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var name = form.name.value.trim();
+    var type = form.type.value;
+
+    showStatus(
+      'Demo talebi alındı: ' + name + ' için “' + type + '” türü seçildi. ' +
+      'Bu bir demo formudur; bilgileriniz hiçbir yere gönderilmedi veya kaydedilmedi.',
+      false
+    );
+
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
